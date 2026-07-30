@@ -1,0 +1,8 @@
+.metrics-remote { padding: 28px 0; }
+.processor-release { display: inline-block; margin-bottom: 22px; padding: 5px 7px; border-radius: 3px; background: #efedff; color: #4e3cd0; font: 700 9px ui-monospace, monospace; text-transform: uppercase; letter-spacing: .06em; }
+.metrics-remote dl { display: grid; grid-template-columns: repeat(3, 1fr); margin: 0; }
+.metrics-remote dl > div { min-width: 0; padding: 0 14px; border-left: 1px solid #d8dade; }
+.metrics-remote dl > div:first-child { padding-left: 0; border-left: 0; }
+.metrics-remote dt { color: #6c7278; font: 600 9px ui-monospace, monospace; text-transform: uppercase; letter-spacing: .08em; }
+.metrics-remote dd { margin: 10px 0 0; font-size: 38px; line-height: 1; letter-spacing: -.06em; }
+.metrics-remote p { margin: 30px 0 0; color: #656b70; font-size: 12px; line-height: 1.6; }

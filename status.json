@@ -1,0 +1,7 @@
+{
+  "northStar": "ai-remote-self-deployment",
+  "activeExperiment": "01-runtime-remote-update",
+  "checkpoint": "baseline-deployment",
+  "iterations": 0,
+  "decision": "continue"
+}

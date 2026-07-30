@@ -1,106 +1,36 @@
----
-name: React Multi-Bundler Module Federation
-slug: module-federation/react-vite-rspack-webpack
-description: Module Federation across Vite, Rspack, and Webpack bundlers, deployed with Zephyr Cloud
-framework: react
-bundler: webpack
-features: [module-federation]
-complexity: advanced
----
+# Zephyr Lab
 
-# React Micro-Frontend Example
+A public collection of small, isolated experiments for learning Zephyr Cloud.
 
-A comprehensive micro-frontend setup demonstrating Module Federation with multiple bundlers working together.
+Each experiment tests one claim. It keeps the runnable applications, exact commands, deployment URLs, and a result. Failed experiments remain useful assets.
 
-![Host Application](./image.png)
+## North Star
 
-## Technology Stack
+An AI system changes one federated module, proves the change, deploys only that module, and verifies that an unchanged host resolves the new edge release.
 
-- **Framework**: React 18
-- **Architecture**: Module Federation
-- **Host Application**: Vite
-- **Remote Applications**:
-  - Vite Remote (TypeScript)
-  - Rspack Remote
-  - Webpack Remote
-- **Deployment**: Zephyr Cloud
+Read [`NORTHSTAR.md`](./NORTHSTAR.md) for the acceptance gate.
 
-## Prerequisites
+## Experiments
 
-- Node.js (version 16 or higher)
-- pnpm (required for workspace management)
+| # | Experiment | Status | Claim |
+|---|---|---|---|
+| 01 | [Runtime remote update](./experiments/01-runtime-remote-update/) | Active | A remote-only deployment changes an unchanged host at runtime. |
 
-## Project Structure
+## Work on an experiment
 
-This example consists of multiple applications:
+```bash
+cd experiments/01-runtime-remote-update
+pnpm install
+pnpm build
+```
 
-- **`host/`** - Main host application built with Vite
-- **`remote/`** - Remote application built with Vite
-- **`rspack/`** - Remote application built with Rspack
-- **`webpack/`** - Remote application built with Webpack
+Start with [`experiments/README.md`](./experiments/README.md). Copy [`experiments/_template`](./experiments/_template/) for a new spike.
 
-## Getting Started
+## Rules
 
-1. **Install dependencies**
-   ```bash
-   pnpm install
-   ```
-
-2. **Build all applications** (in order)
-   ```bash
-   pnpm --filter=vite_remote build
-   pnpm --filter=vite_rspack build
-   pnpm --filter=vite_webpack build
-   pnpm --filter=vite-host build
-   ```
-
-   Or use the convenience script:
-   ```bash
-   pnpm build
-   ```
-
-3. **Development mode**
-   Each application can be run independently:
-   ```bash
-   # Host application (port 5173)
-   cd host && pnpm dev
-   
-   # Remote applications
-   cd remote && pnpm dev    # port 5174
-   cd rspack && pnpm dev    # port 8080
-   cd webpack && pnpm dev   # port 3000
-   ```
-   
-   **Development URLs:**
-   - **Host**: http://localhost:5173
-   - **Vite Remote**: http://localhost:5174
-   - **Rspack Remote**: http://localhost:8080
-   - **Webpack Remote**: http://localhost:3000
-
-## Zephyr Cloud Integration
-
-This example demonstrates advanced micro-frontend deployment with Zephyr Cloud, showing how different bundlers can work together seamlessly in a federated architecture.
-
-## About Module Federation
-
-Module Federation allows multiple JavaScript applications to share components and dependencies at runtime. This example shows:
-- **Multi-bundler compatibility**: Different remotes using different bundlers
-- **Runtime composition**: Components loaded dynamically at runtime
-- **Independent deployment**: Each remote can be deployed separately
-
-## About Zephyr Cloud
-
-Zephyr Cloud is a micro-frontend deployment platform that provides:
-- **Auto-deployment**: Seamless deployment from your build process
-- **Live preview links**: Instant preview URLs for your applications
-- **SemVer versioning**: Semantic versioning for your frontend modules
-- **Rollback capabilities**: Easy rollback to previous versions
-- **Enterprise-scale orchestration**: Built for composable frontend systems
-
-## Learn More
-
-- [Module Federation Documentation](https://module-federation.io/)
-- [Vite Documentation](https://vitejs.dev/)
-- [Rspack Documentation](https://rspack.dev/)
-- [Webpack Documentation](https://webpack.js.org/)
-- [Zephyr Cloud Module Federation Guide](https://docs.zephyr-cloud.io/recipes/vite-rspack-webpack-mf)
+- Test one uncertainty per experiment.
+- Use real Zephyr deployments.
+- Define the binary gate before changing code.
+- Limit an experiment to three iterations.
+- Save evidence, including failures.
+- Never save credentials or raw tokens.

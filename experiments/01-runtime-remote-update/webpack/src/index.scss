@@ -1,0 +1,9 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+.slug-remote { padding: 28px 0; }
+.slug-remote .processor-release { display: table; margin-bottom: 22px; padding: 5px 7px; border-radius: 3px; background: #e5f4fa; color: #096287; font: 700 9px ui-monospace, monospace; text-transform: uppercase; letter-spacing: .06em; }
+.slug-remote .output-label { color: #6c7278; font: 600 9px ui-monospace, monospace; text-transform: uppercase; letter-spacing: .08em; }
+.slug-remote code { display: block; min-height: 92px; margin-top: 10px; padding: 14px; overflow-wrap: anywhere; border: 1px solid #cbd0d3; border-radius: 3px; background: #eef7fa; color: #0b5577; font: 600 14px/1.55 ui-monospace, monospace; }
+.slug-remote p { margin: 20px 0 0; color: #656b70; font-size: 12px; line-height: 1.6; }

@@ -1,0 +1,11 @@
+{
+  "experiment": "NN-name",
+  "iteration": 1,
+  "claim": "",
+  "sourceRevision": "",
+  "allowedPaths": [],
+  "targetApplication": "",
+  "hostUrl": "",
+  "expectedSentinel": "",
+  "decision": "ask"
+}

@@ -1,0 +1,20 @@
+{
+  "experiment": "01-runtime-remote-update",
+  "iteration": 1,
+  "claim": "An unchanged deployed host resolves a newly deployed Vite remote release.",
+  "sourceRevision": "pending-baseline-commit",
+  "allowedPaths": [
+    "experiments/01-runtime-remote-update/remote/src/Button.tsx",
+    "experiments/01-runtime-remote-update/attempt.json",
+    "experiments/01-runtime-remote-update/RESULT.md",
+    "experiments/01-runtime-remote-update/receipts/"
+  ],
+  "targetApplication": "vite_remote",
+  "targetModule": "vite_remote/Button",
+  "hostApplication": "vite-host",
+  "hostUrl": "pending-baseline-deployment",
+  "beforeSentinel": "Release vite-r1",
+  "expectedSentinel": "Release vite-r2",
+  "controlSentinels": ["Release webpack-r1", "Release rspack-r1"],
+  "decision": "continue"
+}
