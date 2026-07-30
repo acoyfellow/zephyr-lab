@@ -8,7 +8,7 @@ Each spike has one narrow mechanism and one binary proof. Each spike stops after
 
 3. **Supported Cloudflare BYOC remote.** Connect Zephyr's documented Cloudflare deployment integration to a personal account and deploy one static federated remote. Pass if the Zephyr receipt, Cloudflare resources, and browser sentinel all identify the same immutable build without using Zephyr's managed data plane.
 
-4. **Dual-plane parity and failover.** Publish one content-identical snapshot to Zephyr's managed edge and personal Cloudflare BYOC, then point two environments at the two copies. Pass if their content hashes match and the host can switch to the surviving environment after one data plane is deliberately made unavailable.
+4. **Dual-plane parity and failover.** Publish one content-identical snapshot to Zephyr's managed edge and personal Cloudflare BYOC, then point two environments at the two copies. Pass if their hashes match, the host switches to the surviving environment after one data plane becomes unavailable, and the receipt distinguishes an application-pointer change from an integration-worker rollback.
 
 5. **Self-deploying remote.** Let an agent change one allowlisted remote file, while a broker validates the diff and runs only that remote's Zephyr build. Pass if the same immutable host URL shows the new sentinel after refresh while the host and sibling remotes keep their original build IDs.
 
@@ -22,7 +22,7 @@ Each spike has one narrow mechanism and one binary proof. Each spike stops after
 
 10. **Composition time capsule.** Save the exact host and remote version URLs, manifests, and proof receipts as one Deja-linked composition record. Pass if a fresh browser can reproduce the old screen after all moving `latest` tags have advanced.
 
-11. **Branch swarm.** Give three isolated Terrarium worktrees the same tiny remote task and let `workspace:*` resolve each branch's matching host and remote set. Pass if all three compositions run concurrently without cross-loading another branch's remote.
+11. **Branch swarm.** Give three isolated Terrarium worktrees the same tiny remote task and let `workspace:*` resolve each branch's matching host and remote set. Pass if all three compositions run concurrently without cross-loading another branch or silently falling back to the default environment.
 
 12. **Bounded patch cell.** Materialize one Zephyr version in Cloudbox, let Filepath edit only an exposed remote directory, and publish the diff as a child version. Pass if the child has a working preview and any attempted host-file write is denied and absent from the final diff.
 
