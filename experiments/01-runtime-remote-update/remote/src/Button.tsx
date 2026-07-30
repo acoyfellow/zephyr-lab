@@ -10,7 +10,7 @@ const TextMetrics = ({ value = '' }: TextMetricsProps) => {
 
   return (
     <div className="metrics-remote">
-      <span className="processor-release">Release vite-r1</span>
+      <span className="processor-release">Release vite-r2</span>
       <dl>
         <div><dt>Characters</dt><dd>{value.length}</dd></div>
         <div><dt>Words</dt><dd>{words}</dd></div>
