@@ -1,0 +1,115 @@
+host/.gitignore
+  s_5ef55672c203f4::t_827d18e0656155 1-25
+host/README.md
+  s_5ef55672c203f4::t_da5e48bc5120fe 1-93
+host/eslint.config.js
+  s_5ef55672c203f4::t_ad0ec44b314eaf 1-25
+host/index.html
+  s_5ef55672c203f4::t_05f124b7b17909 1-13
+host/package.json
+  s_5ef55672c203f4::t_87df6511670bf8 1-36
+host/public/vite.svg
+  s_5ef55672c203f4::t_1a6ff24c307081 1
+host/src/assets/react.svg
+  s_5ef55672c203f4::t_8cafb21ff904b5 1
+host/src/bootstrap.tsx
+  s_5ef55672c203f4::t_07b607288babcd 1-10
+host/src/main.tsx
+  s_5ef55672c203f4::t_056b0e8e1ce0ac 1-8
+host/tsconfig.app.json
+  s_5ef55672c203f4::t_8b1e14c5aa6473 1-24
+host/tsconfig.json
+  s_5ef55672c203f4::t_9b9d3b4fcb6f87 1-4
+host/tsconfig.node.json
+  s_5ef55672c203f4::t_07649167764c9d 1-22
+host/vite.config.ts
+  s_5ef55672c203f4::t_759066b93e8ec6 1-36
+pnpm-lock.yaml
+  s_5ef55672c203f4::t_ba3a4deae1e75f 1-8284
+readme.md
+  s_5ef55672c203f4::t_a86efa9b0242e1 1-106
+remote/.gitignore
+  s_5ef55672c203f4::t_e8c7c4c1754098 1-24
+remote/eslint.config.js
+  s_5ef55672c203f4::t_52cbde0300c966 1-25
+remote/index.html
+  s_5ef55672c203f4::t_d184cccc5d25de 1-13
+remote/package.json
+  s_5ef55672c203f4::t_bb177791028e4a 1-30
+remote/public/vite.svg
+  s_5ef55672c203f4::t_5e5b0dc43e8684 1
+remote/src/App.css
+  s_5ef55672c203f4::t_c58dd2fcb4b0b6 1-38
+remote/src/App.tsx
+  s_5ef55672c203f4::t_c740fae6e32a36 1-24
+remote/src/assets/react.svg
+  s_5ef55672c203f4::t_990a91df8c46f7 1
+remote/src/bootstrap.tsx
+  s_5ef55672c203f4::t_24162cf1c2a3e6 1-10
+remote/src/index.css
+  s_5ef55672c203f4::t_6b5004790bd29d 1-68
+remote/src/main.tsx
+  s_5ef55672c203f4::t_447c6331d596fa 1-10
+remote/tsconfig.app.json
+  s_5ef55672c203f4::t_e75eee16f0f02a 1-24
+remote/tsconfig.json
+  s_5ef55672c203f4::t_1a08cb54ad1317 1-4
+remote/tsconfig.node.json
+  s_5ef55672c203f4::t_5d3655be64c54c 1-22
+rspack/.babelrc
+  s_5ef55672c203f4::t_9d5b9fd43d605a 1-6
+rspack/.gitignore
+  s_5ef55672c203f4::t_5b9d0de1924ea7 1-116
+rspack/compilation.config.js
+  s_5ef55672c203f4::t_f70649d3e365a8 1-31
+rspack/package.json
+  s_5ef55672c203f4::t_1d4bc5c29ab263 1-32
+rspack/postcss.config.js
+  s_5ef55672c203f4::t_0124c681762edc 1-6
+rspack/src/App.tsx
+  s_5ef55672c203f4::t_701b6de9c1d95a 1-21
+rspack/src/global.d.ts
+  s_5ef55672c203f4::t_99ddadfb31b09e 1-4
+rspack/src/index.html
+  s_5ef55672c203f4::t_a1fb24eea3a54c 1-12
+rspack/src/index.tsx
+  s_5ef55672c203f4::t_dd2f850582dbdc 1
+rspack/tsconfig.json
+  s_5ef55672c203f4::t_7ead53f8954cff 1-29
+webpack/.babelrc
+  s_5ef55672c203f4::t_0be21beea9901e 1-13
+webpack/.gitignore
+  s_5ef55672c203f4::t_25fe462f2d1c59 1-116
+webpack/compilation.config.js
+  s_5ef55672c203f4::t_502486d653c56e 1-31
+webpack/package.json
+  s_5ef55672c203f4::t_e37547beae2bd7 1-41
+webpack/postcss.config.js
+  s_5ef55672c203f4::t_dbde7ffb1502bd 1-6
+webpack/src/App.tsx
+  s_5ef55672c203f4::t_8debf60763ff2c 1-16
+webpack/src/global.d.ts
+  s_5ef55672c203f4::t_284839a7ababe7 1-4
+webpack/src/index.html
+  s_5ef55672c203f4::t_6764262577bb9f 1-12
+webpack/src/index.ts
+  s_5ef55672c203f4::t_35f8a6e41b42e2 1
+webpack/tsconfig.json
+  s_5ef55672c203f4::t_81e65b8772d616 1-29
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.10",
+  "base_commit_sha": "9b0a52c9a3aed90a226884f976e2e9ac1a252f92",
+  "prompts": {},
+  "sessions": {
+    "s_5ef55672c203f4": {
+      "agent_id": {
+        "tool": "pi",
+        "id": "019fb25a-228d-7953-81fc-99672300b01b",
+        "model": "gpt-5.6-sol"
+      },
+      "human_author": "Jordan Coeyman <1666099+acoyfellow@users.noreply.github.com>"
+    }
+  }
+}
