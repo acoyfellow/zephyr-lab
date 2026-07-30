@@ -1,0 +1,19 @@
+experiments/01-runtime-remote-update/UPSTREAM.md
+  s_5ef55672c203f4::t_03da5b841ec9ea 1-106
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.10",
+  "base_commit_sha": "a1266fe8d43010739be782f85c97754eae16cca3",
+  "prompts": {},
+  "sessions": {
+    "s_5ef55672c203f4": {
+      "agent_id": {
+        "tool": "pi",
+        "id": "019fb25a-228d-7953-81fc-99672300b01b",
+        "model": "gpt-5.6-sol"
+      },
+      "human_author": "Jordan Coeyman <1666099+acoyfellow@users.noreply.github.com>"
+    }
+  }
+}
