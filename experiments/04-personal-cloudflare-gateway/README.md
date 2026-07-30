@@ -11,7 +11,7 @@ What did the Zephyr founder mean by a custom gateway, and can this lab use it wi
 
 Zephyr exposes two gateway layers:
 
-1. `ZE_API_GATE` selects the Zephyr control-plane base URL. A replacement must implement Zephyr authentication, application configuration, remote resolution, logs, and build-statistics routes.
+1. `ZE_API_GATE` selects the Zephyr control-plane base URL. A replacement must implement Zephyr authentication, application configuration, remote resolution, logs, and build-statistics routes, but the public documentation does not present this variable as a customer integration mechanism.
 2. Application configuration selects the deployment data plane. Zephyr documents named BYOC providers, and its agent source accepts `PLATFORM: "custom"` through the common asset and snapshot upload contract.
 
 A Cloudflare AI Gateway is a third, separate system for model inference. The current Zephyr application does not use an LLM or an AI Gateway, and no model-gateway integration exists in the reviewed Zephyr source.
@@ -22,10 +22,12 @@ Read [`../../research/zephyr-gateway-contracts.md`](../../research/zephyr-gatewa
 
 Get one exact artifact from the founder before implementation:
 
-- the dashboard setting name,
-- the environment variable name,
-- the endpoint contract,
+- the dashboard Deployment Integration name;
+- the environment variable and endpoint contract;
+- a redacted application configuration that identifies its `PLATFORM` and `EDGE_URL`;
 - or a working example.
+
+If the founder supplies a gateway URL, the binary classification probe is an authenticated `GET /application-config/<application_uid>`. It must return Zephyr's `{ "value": ZeApplicationConfig }` envelope with the same application UID; do not save or share the response because it contains a write JWT.
 
 Do not send a generic AI Gateway URL to `ZE_API_GATE`. The contracts are incompatible.
 

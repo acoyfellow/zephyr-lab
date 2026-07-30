@@ -47,6 +47,19 @@ A generic OpenAI-compatible endpoint or Cloudflare AI Gateway endpoint must not 
 
 The build agent sends Zephyr bearer credentials and Zephyr payloads to this service. A compatible replacement must preserve authentication, remote selection, application configuration, deployment targets, and build publication behavior.
 
+`ZE_API_GATE` is separate from `ZE_API`, which selects Zephyr's primary API endpoint. The public documentation does not present either variable as a customer deployment-integration plug-in, and the agent scopes its cached application configuration by both endpoints, environment, preview mode, and principal fingerprint.
+
+Observed control-plane responses include:
+
+| Request | Required result |
+| --- | --- |
+| `GET /application-config/:application_uid` with bearer authentication | `{ "value": ZeApplicationConfig }` with the same application UID |
+| `GET /resolve/:application_uid/:selector` with bearer authentication and optional build context | `{ "value": ... }` with resolved URLs and metadata |
+| `POST /build-stats` with bearer authentication and an idempotency key | `{ "status": "ok", "targets": [...] }` |
+| `POST /logs` with bearer authentication | Best-effort acceptance; the client ignores logging failure |
+| `GET /authorize-link`, followed by `/websocket` | Authorization URL, then an access token over the login session |
+| Server-token and CI-token exchange routes | `{ "access_token": ... }` |
+
 A transparent audit proxy is a valid small experiment. It can forward the exact contract and record route names, status codes, and timing, but it must not record credentials, query values, or request bodies.
 
 ## 2. Deployment data-plane gateway
@@ -67,14 +80,18 @@ The control plane must return a compatible application configuration. Important 
 
 The common edge service must support at least these operations:
 
-- Obtain the current application hash list with `GET /__get_application_hash_list__?application_uid=...`.
-- Upload missing content-addressed files with `POST /upload?type=file&hash=...&filename=...`.
-- Upload an immutable snapshot with `POST /upload?type=snapshot&skip_assets=true`.
-- Accept environment publication payloads with `POST /upload?type=envs` when that path is used.
+- Obtain the current application hash list with `GET /__get_application_hash_list__?application_uid=...` and return `{ "hashes": [...] }`.
+- Upload missing content-addressed files with `POST /upload?type=file&hash=...&filename=...`, raw bytes, `x-file-size`, `x-file-path`, and `can_write_jwt`.
+- Upload an immutable snapshot with `POST /upload?type=snapshot&skip_assets=true`, a JSON body, and `can_write_jwt`, then return a snapshot response containing `urls.version`.
+- Accept environment publication payloads with `POST /upload?type=envs` and `can_write_jwt` when that path is used.
 - Serve immutable version assets and moving tag or environment assets.
 - Validate the Zephyr write JWT sent in `can_write_jwt`.
 
+[`GatewayPublishRequest`](https://github.com/ZephyrCloudIO/zephyr-packages/blob/2f2d8b6b713e1c33eb33618f0579de9712f97e2d/libs/zephyr-edge-contract/src/lib/edge-api/publish-request.ts) describes a separate control-plane-to-gateway publication payload with application, snapshot, version, tag, environment, CNAME, edge URL, JWT, and environment-variable data. The reviewed packages export its type but do not bind it to a client route or HTTP method, so the type alone is not an implementable gateway protocol.
+
 Zephyr also supports path-addressed edge URLs under `/__zephyr/v1/{v|t|e}/<route-key>/`. Absolute application paths such as `/assets/main.js` need an explicit gateway rewrite in this mode.
+
+The common client uses six-way asset upload concurrency and three-way additional snapshot-target concurrency. Requests have a 30-second deadline; safe methods and idempotent mutations can retry up to three times, while no public client-side payload limit was found for `CUSTOM`.
 
 The public documentation describes BYOC as a split system: Zephyr keeps the control plane while the customer owns the data plane. Cloudflare, AWS, Fastly, Akamai, and Kubernetes have documented integration paths; the FAQ directs other custom-provider users to Zephyr support, and Kubernetes is an Enterprise integration.
 
@@ -90,9 +107,15 @@ AI gateway -> bounded patch proposal -> policy and proof gate -> Zephyr build an
 
 This keeps model authority separate from deployment authority.
 
-## BYOC limits
+## Cloudflare BYOC shape and limits
 
-The documented Cloudflare BYOC path is the smallest supported way to place Zephyr's data plane in a personal Cloudflare account. Zephyr's SSR Worker is currently limited to Zephyr's managed Cloudflare integration and is not supported on BYOC or custom integrations, so the first data-plane experiment must use a static application or federated remote.
+The documented Cloudflare BYOC path is the smallest supported way to place Zephyr's data plane in a personal Cloudflare account. Setup requires a Cloudflare-managed DNS zone, a Zephyr organization deployment integration, and either the OAuth flow or a zone-scoped manual token.
+
+The documentation says the integration creates KV namespaces for snapshots, files, and environments; a static-upload Worker; wildcard Worker routes; and a proxied wildcard CNAME. It inconsistently calls the environment namespace `ze_env` and `ze_envs`, so receipts must record the resources actually created instead of assuming the documentation name.
+
+Application pointer rollback in Zephyr is separate from rollback of the BYOC integration Worker in Cloudflare. A receipt must identify which layer changed.
+
+Zephyr's SSR Worker is currently limited to Zephyr's managed Cloudflare integration and is not supported on BYOC or custom integrations, so the first data-plane experiment must use a static application or federated remote. The Cloudflare documentation also warns against capital letters in package, Module Federation, and asset names for managed or custom Cloudflare deployments.
 
 ## Unknowns that require Zephyr confirmation
 
@@ -106,9 +129,23 @@ Before a custom data-plane build, obtain one of these artifacts from Zephyr:
 - a working custom integration that can be inspected;
 - confirmation that a control-plane proxy may supply the custom application configuration.
 
-## Recommended order
+## Binary classification gate
 
-1. Run a redacted `ZE_API_GATE` transparent-proxy spike to prove the control-plane route contract.
-2. Configure the documented personal Cloudflare BYOC integration and deploy one static remote.
-3. Ask Zephyr to provision or document `PLATFORM: "custom"` before implementing a new edge gateway.
-4. Keep the current AI model gateway outside Zephyr and give it proposal authority only.
+When the founder provides a proposed gateway URL, call `GET /application-config/<application_uid>` with valid Zephyr authentication and require a 2xx response shaped as:
+
+```json
+{
+  "value": {
+    "application_uid": "<the same application UID>",
+    "BUILD_ID_ENDPOINT": "<URL>",
+    "EDGE_URL": "<URL>",
+    "DELIMITER": "<value>",
+    "PLATFORM": "<provider>",
+    "jwt": "<write credential>"
+  }
+}
+```
+
+Do not save the response because it contains a write credential. If the endpoint does not return this Zephyr configuration envelope, reject it as a direct `ZE_API_GATE` candidate; an OpenAI-compatible model gateway should fail this probe.
+
+If it passes, run the redacted transparent-proxy spike. If the founder instead identifies a Deployment Integration, use the documented static Cloudflare BYOC gate; if Zephyr supplies `PLATFORM: "custom"`, test the edge upload contract against one isolated remote.
