@@ -1,0 +1,14 @@
+{
+  "experiment": "05-ai-self-deploy",
+  "iteration": 0,
+  "claim": "An AI can safely change and deploy only one federated remote.",
+  "predecessorReceipt": "../01-runtime-remote-update/receipts/iteration-1-proof.json",
+  "allowedCapabilities": [
+    "propose-patch",
+    "verify-diff",
+    "build-target-remote",
+    "deploy-target-remote",
+    "verify-host"
+  ],
+  "decision": "continue"
+}

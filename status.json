@@ -1,7 +1,8 @@
 {
   "northStar": "ai-remote-self-deployment",
-  "activeExperiment": "01-runtime-remote-update",
-  "checkpoint": "baseline-deployment",
+  "activeExperiment": "04-personal-cloudflare-gateway",
+  "checkpoint": "gateway-contract-clarification",
   "iterations": 0,
-  "decision": "continue"
+  "completedExperiments": ["01-runtime-remote-update"],
+  "decision": "ask"
 }

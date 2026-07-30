@@ -14,7 +14,9 @@ Read [`NORTHSTAR.md`](./NORTHSTAR.md) for the acceptance gate.
 
 | # | Experiment | Status | Claim |
 |---|---|---|---|
-| 01 | [Runtime remote update](./experiments/01-runtime-remote-update/) | Active | A remote-only deployment changes an unchanged host at runtime. |
+| 01 | [Runtime remote update](./experiments/01-runtime-remote-update/) | Passed | A remote-only deployment changes an unchanged host at runtime. |
+| 04 | [Personal Cloudflare gateway](./experiments/04-personal-cloudflare-gateway/) | Ask | Zephyr deploys through a personal Cloudflare integration. |
+| 05 | [AI self-deployment](./experiments/05-ai-self-deploy/) | Proposed | An AI changes, proves, and deploys only one remote. |
 
 ## Work on an experiment
 

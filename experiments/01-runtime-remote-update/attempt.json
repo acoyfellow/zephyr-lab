@@ -16,5 +16,5 @@
   "beforeSentinel": "Release vite-r1",
   "expectedSentinel": "Release vite-r2",
   "controlSentinels": ["Release webpack-r1", "Release rspack-r1"],
-  "decision": "continue"
+  "decision": "pass"
 }

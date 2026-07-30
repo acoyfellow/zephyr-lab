@@ -1,0 +1,8 @@
+{
+  "experiment": "04-personal-cloudflare-gateway",
+  "iteration": 0,
+  "claim": "A Zephyr remote can deploy through Jordan's personal Cloudflare integration.",
+  "requiredInput": "founder-custom-gateway-contract",
+  "gatewayKind": "unknown",
+  "decision": "ask"
+}

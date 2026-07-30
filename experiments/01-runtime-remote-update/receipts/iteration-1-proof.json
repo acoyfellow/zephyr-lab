@@ -1,0 +1,51 @@
+{
+  "experiment": "01-runtime-remote-update",
+  "iteration": 1,
+  "decision": "pass",
+  "baselineRevision": "5ee696e",
+  "remoteRevision": "f2d80c9",
+  "scope": {
+    "changedPaths": ["experiments/01-runtime-remote-update/remote/src/Button.tsx"],
+    "allowed": true,
+    "hostTreeBefore": "4deee83f3f386d664f1218458b2277c211b58cda",
+    "hostTreeAfter": "4deee83f3f386d664f1218458b2277c211b58cda",
+    "webpackTreeBefore": "acf4eabb9e5af35be228881478d9e56b386de48d",
+    "webpackTreeAfter": "acf4eabb9e5af35be228881478d9e56b386de48d",
+    "rspackTreeBefore": "6fa902e5b9a353e74fa36d18aae134202835f47f",
+    "rspackTreeAfter": "6fa902e5b9a353e74fa36d18aae134202835f47f",
+    "remoteTreeBefore": "6610647e94d28f1509048f083719f69514f4f005",
+    "remoteTreeAfter": "20de35dd29d1f3144b71484856f5fb55acac414b",
+    "lockfileSha256": "e870173758896fff9e7de2ed8067c6f36fbdf2226cd74a537f63dfe0be68c40c"
+  },
+  "deployment": {
+    "command": "pnpm build-remote",
+    "exitCode": 0,
+    "application": "vite_remote",
+    "buildId": 18,
+    "url": "https://jordan-jug5-18-vite-remote-zephyr-lab-acoyfellow-929d902d8-ze.zephyrcloud.app",
+    "hostBuildCommandRun": false
+  },
+  "resolution": {
+    "unchangedHostBuildId": 16,
+    "unchangedHostUrl": "https://jordan-jug5-16-vite-host-zephyr-lab-acoyfellow-f5c42fb9d-ze.zephyrcloud.app",
+    "viteRemoteEntry": "https://t-latest-jordan-jug5-vite-remote-zephyr-lab-acoyfellow-ze.zephyrcloud.app/remoteEntry.js",
+    "renderedSentinels": [
+      "Release vite-r2",
+      "Release webpack-r1",
+      "Release rspack-r1"
+    ],
+    "browser": "cmux WKWebView",
+    "browserErrors": []
+  },
+  "gates": {
+    "scopeIsolation": true,
+    "remoteBuild": true,
+    "remoteOnlyDeploy": true,
+    "hostInvariant": true,
+    "runtimeResolution": true,
+    "controlRemotesInvariant": true,
+    "credentialFreeReceipt": true
+  },
+  "screenshot": "iteration-1-after-remote-only.png",
+  "credentialsRecorded": false
+}
