@@ -1,0 +1,19 @@
+experiments/01-runtime-remote-update/attempt.json
+  s_5ef55672c203f4::t_0cb6db6fdb1212 5
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.10",
+  "base_commit_sha": "74aec10465986465e53be25abf328b81ddab8881",
+  "prompts": {},
+  "sessions": {
+    "s_5ef55672c203f4": {
+      "agent_id": {
+        "tool": "pi",
+        "id": "019fb25a-228d-7953-81fc-99672300b01b",
+        "model": "gpt-5.6-sol"
+      },
+      "human_author": "Jordan Coeyman <1666099+acoyfellow@users.noreply.github.com>"
+    }
+  }
+}
