@@ -1,20 +1,20 @@
 # Result
 
 Decision: continue
-Iteration: 0
+Iteration: 1
 
 ## Gate
 
-The `r1` baseline is not deployed yet.
+The `r1` baseline passed.
 
 ## Evidence
 
-Pending.
+Host build 16 rendered `vite-r1`, `webpack-r1`, and `rspack-r1` with no browser error. See `receipts/iteration-1-baseline.json`.
 
 ## Finding
 
-Pending.
+A new immutable host URL can briefly return mixed edge state before propagation completes. Verification needs a bounded retry instead of a single immediate request.
 
 ## Next intake
 
-Commit and deploy the baseline. Capture the host deployment URL and the three rendered release markers.
+Change only the Vite remote marker to `vite-r2`. Deploy only `vite_remote`. Reload the unchanged build 16 host URL.

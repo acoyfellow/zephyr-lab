@@ -1,0 +1,35 @@
+{
+  "experiment": "01-runtime-remote-update",
+  "iteration": 1,
+  "phase": "baseline",
+  "sourceRevision": "74aec10",
+  "buildCommand": "pnpm build",
+  "buildExitCode": 0,
+  "deployments": {
+    "vite_webpack": {
+      "buildId": 13,
+      "url": "https://jordan-jug5-13-vite-webpack-zephyr-lab-acoyfellow-bf39a949f-ze.zephyrcloud.app"
+    },
+    "vite_rspack": {
+      "buildId": 14,
+      "url": "https://jordan-jug5-14-vite-rspack-zephyr-lab-acoyfellow-9fcb46192-ze.zephyrcloud.app"
+    },
+    "vite_remote": {
+      "buildId": 15,
+      "url": "https://jordan-jug5-15-vite-remote-zephyr-lab-acoyfellow-d1fb6c2b3-ze.zephyrcloud.app"
+    },
+    "vite_host": {
+      "buildId": 16,
+      "url": "https://jordan-jug5-16-vite-host-zephyr-lab-acoyfellow-f5c42fb9d-ze.zephyrcloud.app"
+    }
+  },
+  "renderedSentinels": [
+    "Release vite-r1",
+    "Release webpack-r1",
+    "Release rspack-r1"
+  ],
+  "browser": "cmux WKWebView",
+  "browserErrors": [],
+  "screenshot": "iteration-1-baseline.png",
+  "credentialsRecorded": false
+}
