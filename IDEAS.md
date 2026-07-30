@@ -1,6 +1,6 @@
 # 25 Zephyr experiment spikes
 
-Each spike has one narrow mechanism and one binary proof. Each spike stops after three iterations.
+Each spike has one narrow mechanism and one binary proof. Each spike stops after three iterations and must satisfy the [`experiment selection standard`](./research/experiment-selection.md).
 
 1. **Control-plane gateway tap.** Put a redacting Cloudflare Worker in `ZE_API_GATE`, forward Zephyr's exact control-plane routes, and record only route names, status codes, and timing. Pass if Experiment 01 deploys through the proxy and the receipt contains the expected route set with no credentials or payloads.
 

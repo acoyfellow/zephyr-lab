@@ -15,6 +15,7 @@ Read [`NORTHSTAR.md`](./NORTHSTAR.md) for the acceptance gate.
 - [`IDEAS.md`](./IDEAS.md) defines 25 bounded Zephyr experiment spikes.
 - [`research/zephyr-gateway-contracts.md`](./research/zephyr-gateway-contracts.md) separates Zephyr's control plane, deployment data plane, and external AI model gateways.
 - [`research/zephyr-feature-seams.md`](./research/zephyr-feature-seams.md) records selector, publication, rollback, override, and documentation uncertainties that need runtime proof.
+- [`research/experiment-selection.md`](./research/experiment-selection.md) rejects decorative demos, generic wrappers, and unsafe agent-controlled mutations.
 
 ## Experiments
 
