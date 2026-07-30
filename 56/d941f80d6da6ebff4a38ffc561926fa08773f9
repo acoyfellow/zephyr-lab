@@ -1,0 +1,19 @@
+README.md
+  s_677b5e861a0868::t_803eb64151f496 13-17
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.10",
+  "base_commit_sha": "56d941f80d6da6ebff4a38ffc561926fa08773f9",
+  "prompts": {},
+  "sessions": {
+    "s_677b5e861a0868": {
+      "agent_id": {
+        "tool": "pi",
+        "id": "019faf12-b2c6-79e0-b6f4-cfc7b67310b8",
+        "model": "claude-opus-4-8"
+      },
+      "human_author": "Jordan Coeyman <1666099+acoyfellow@users.noreply.github.com>"
+    }
+  }
+}
