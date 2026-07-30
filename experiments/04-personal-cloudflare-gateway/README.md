@@ -9,12 +9,14 @@ What did the Zephyr founder mean by a custom gateway, and can this lab use it wi
 
 ## Known contracts
 
-Zephyr exposes two public gateway-shaped seams:
+Zephyr exposes two gateway layers:
 
-1. A Bring Your Own Cloud deployment integration. Zephyr keeps its control plane and deploys the data plane through a customer-owned Cloudflare account.
-2. The `ZE_API_GATE` control-plane endpoint override used by Zephyr's build agent.
+1. `ZE_API_GATE` selects the Zephyr control-plane base URL. A replacement must implement Zephyr authentication, application configuration, remote resolution, logs, and build-statistics routes.
+2. Application configuration selects the deployment data plane. Zephyr documents named BYOC providers, and its agent source accepts `PLATFORM: "custom"` through the common asset and snapshot upload contract.
 
-A Cloudflare AI Gateway is a third, separate system for model inference. The current Zephyr application does not use an LLM or an AI Gateway.
+A Cloudflare AI Gateway is a third, separate system for model inference. The current Zephyr application does not use an LLM or an AI Gateway, and no model-gateway integration exists in the reviewed Zephyr source.
+
+Read [`../../research/zephyr-gateway-contracts.md`](../../research/zephyr-gateway-contracts.md) for the route and upload contracts.
 
 ## Ask gate
 
@@ -27,9 +29,11 @@ Get one exact artifact from the founder before implementation:
 
 Do not send a generic AI Gateway URL to `ZE_API_GATE`. The contracts are incompatible.
 
-## Candidate claim
+## Candidate claims
 
-If the founder means BYOC, a static Vite remote deployed through Zephyr can store and serve its assets from Jordan's personal Cloudflare account while Zephyr still resolves it from the unchanged host.
+- If the founder means supported BYOC, a static Vite remote can store and serve its assets from Jordan's personal Cloudflare account while Zephyr still resolves it from the unchanged host.
+- If the founder means `ZE_API_GATE`, a redacting transparent proxy can prove the control-plane route contract without changing deployment behavior.
+- If the founder means `PLATFORM: "custom"`, Zephyr must first provision or document the application configuration and edge-worker contract.
 
 ## Candidate pass
 

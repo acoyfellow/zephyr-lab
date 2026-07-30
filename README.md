@@ -10,6 +10,11 @@ An AI system changes one federated module, proves the change, deploys only that 
 
 Read [`NORTHSTAR.md`](./NORTHSTAR.md) for the acceptance gate.
 
+## Research
+
+- [`IDEAS.md`](./IDEAS.md) defines 25 bounded Zephyr experiment spikes.
+- [`research/zephyr-gateway-contracts.md`](./research/zephyr-gateway-contracts.md) separates Zephyr's control plane, deployment data plane, and external AI model gateways.
+
 ## Experiments
 
 | # | Experiment | Status | Claim |
