@@ -1,0 +1,14 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+.forecast-remote { flex: 1; min-height: 275px; display: grid; grid-template-rows: auto auto 1fr auto; }
+.forecast-value { font-size: 76px; line-height: .9; letter-spacing: -.08em; font-weight: 500; }
+.forecast-value sup { font: 400 14px 'DM Mono', monospace; letter-spacing: 0; margin-left: 5px; vertical-align: top; }
+.forecast-remote p { margin: 9px 0 20px; color: #a9b2aa; font: 400 10px 'DM Mono', monospace; text-transform: uppercase; letter-spacing: .1em; }
+.forecast-chart { display: flex; align-items: end; gap: 7px; min-height: 90px; padding: 12px 0 18px; border-bottom: 1px solid #404843; }
+.forecast-chart span { flex: 1; min-height: 10px; background: #edf0e8; border-radius: 20px 20px 2px 2px; opacity: .86; animation: forecast-rise .6s ease both; transform-origin: bottom; }
+.forecast-chart span:nth-child(2n) { opacity: .35; }
+.forecast-remote button { justify-self: start; margin-top: 18px; border: 0; background: transparent; color: #edf0e8; padding: 0; font-size: 11px; font-weight: 600; }
+.forecast-remote button span { margin-left: 12px; }
+@keyframes forecast-rise { from { transform: scaleY(.05); } }

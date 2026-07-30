@@ -1,0 +1,15 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+.atmosphere-remote { flex: 1; min-height: 275px; position: relative; display: grid; grid-template-columns: 1fr auto; grid-template-rows: 1fr auto; align-items: end; }
+.atmosphere-sun { grid-column: 1 / -1; align-self: center; justify-self: center; width: 165px; height: 165px; border: 1px solid #281a1455; border-radius: 50%; display: grid; place-items: center; animation: atmosphere-drift 6s ease-in-out infinite alternate; }
+.atmosphere-sun::before, .atmosphere-sun::after, .atmosphere-sun span { content: ''; position: absolute; border-radius: 50%; }
+.atmosphere-sun::before { width: 108px; height: 108px; border: 1px solid #281a1488; }
+.atmosphere-sun::after { width: 55px; height: 55px; background: #281a14; box-shadow: 0 0 35px #fff0ca99; }
+.atmosphere-reading strong, .atmosphere-reading span { display: block; }
+.atmosphere-reading strong { font-size: 48px; line-height: 1; letter-spacing: -.07em; }
+.atmosphere-reading span { margin-top: 5px; font: 400 9px 'DM Mono', monospace; text-transform: uppercase; letter-spacing: .1em; opacity: .6; }
+.atmosphere-remote button { width: 40px; height: 40px; border: 1px solid #281a14; background: transparent; color: #281a14; border-radius: 50%; font-size: 17px; transition: transform .3s; }
+.atmosphere-remote button:hover { transform: rotate(90deg); }
+@keyframes atmosphere-drift { to { transform: translateY(-8px) rotate(7deg); } }
